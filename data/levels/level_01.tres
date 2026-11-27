@@ -1,0 +1,145 @@
+[gd_resource type="Resource" script_class="LevelDef" load_steps=39 format=3]
+
+[ext_resource type="Script" path="res://data/defs/level_def.gd" id="1_level"]
+[ext_resource type="Script" path="res://data/defs/act_def.gd" id="2_act"]
+[ext_resource type="Script" path="res://data/defs/spawn_group.gd" id="3_group"]
+[ext_resource type="Script" path="res://data/defs/enemy_def.gd" id="4_enemy_def"]
+[ext_resource type="Script" path="res://data/defs/doll_def.gd" id="5_doll_def"]
+[ext_resource type="Script" path="res://data/defs/card_def.gd" id="6_card_def"]
+[ext_resource type="Script" path="res://data/defs/breach_penalty.gd" id="7_penalty"]
+[ext_resource type="Resource" path="res://data/enemies/zombie_warrior.tres" id="10_warrior"]
+[ext_resource type="Resource" path="res://data/enemies/zombie_tank.tres" id="11_tank"]
+[ext_resource type="Resource" path="res://data/dolls/doll_magican.tres" id="20_magican"]
+[ext_resource type="Resource" path="res://data/dolls/doll_broken.tres" id="21_broken"]
+[ext_resource type="Resource" path="res://data/cards/card_time_stop.tres" id="30_time_stop"]
+[ext_resource type="Resource" path="res://data/cards/card_whirlwind.tres" id="31_whirlwind"]
+[ext_resource type="Resource" path="res://data/cards/card_orbital_beam.tres" id="32_orbital"]
+[ext_resource type="Resource" path="res://data/cards/card_heal.tres" id="33_heal"]
+[ext_resource type="Resource" path="res://data/cards/card_shield.tres" id="34_shield"]
+[ext_resource type="Resource" path="res://data/cards/card_wind.tres" id="35_wind"]
+[ext_resource type="Resource" path="res://data/cards/card_rage.tres" id="36_rage"]
+
+[sub_resource type="Resource" id="act_1_g1"]
+script = ExtResource("3_group")
+enemies = Array[ExtResource("4_enemy_def")]([ExtResource("10_warrior")])
+repeat = 8
+
+[sub_resource type="Resource" id="act_1_g2"]
+script = ExtResource("3_group")
+enemies = Array[ExtResource("4_enemy_def")]([ExtResource("10_warrior"), ExtResource("10_warrior")])
+repeat = 4
+
+[sub_resource type="Resource" id="act_1_g3"]
+script = ExtResource("3_group")
+enemies = Array[ExtResource("4_enemy_def")]([ExtResource("10_warrior")])
+repeat = 4
+
+[sub_resource type="Resource" id="act_1_g4"]
+script = ExtResource("3_group")
+enemies = Array[ExtResource("4_enemy_def")]([ExtResource("11_tank"), ExtResource("10_warrior"), ExtResource("10_warrior")])
+repeat = 1
+pause_before = 6.0
+
+[sub_resource type="Resource" id="act_1_g5"]
+script = ExtResource("3_group")
+enemies = Array[ExtResource("4_enemy_def")]([ExtResource("10_warrior")])
+repeat = 4
+
+[sub_resource type="Resource" id="act_1_g6"]
+script = ExtResource("3_group")
+enemies = Array[ExtResource("4_enemy_def")]([ExtResource("11_tank"), ExtResource("10_warrior"), ExtResource("10_warrior")])
+repeat = 2
+
+[sub_resource type="Resource" id="act_1_g7"]
+script = ExtResource("3_group")
+enemies = Array[ExtResource("4_enemy_def")]([ExtResource("10_warrior"), ExtResource("10_warrior")])
+repeat = 4
+
+[sub_resource type="Resource" id="act_1_g8"]
+script = ExtResource("3_group")
+enemies = Array[ExtResource("4_enemy_def")]([ExtResource("11_tank"), ExtResource("10_warrior"), ExtResource("10_warrior")])
+repeat = 3
+pause_before = 5.0
+
+[sub_resource type="Resource" id="act_1"]
+script = ExtResource("2_act")
+sequence = Array[ExtResource("3_group")]([SubResource("act_1_g1"), SubResource("act_1_g2"), SubResource("act_1_g3"), SubResource("act_1_g4"), SubResource("act_1_g5"), SubResource("act_1_g6"), SubResource("act_1_g7"), SubResource("act_1_g8")])
+spawn_interval = Vector2(6, 9)
+start_delay = 5.0
+
+[sub_resource type="Resource" id="act_2_g1"]
+script = ExtResource("3_group")
+enemies = Array[ExtResource("4_enemy_def")]([ExtResource("10_warrior")])
+repeat = 6
+
+[sub_resource type="Resource" id="act_2_g2"]
+script = ExtResource("3_group")
+enemies = Array[ExtResource("4_enemy_def")]([ExtResource("10_warrior"), ExtResource("10_warrior")])
+repeat = 4
+
+[sub_resource type="Resource" id="act_2_g3"]
+script = ExtResource("3_group")
+enemies = Array[ExtResource("4_enemy_def")]([ExtResource("11_tank"), ExtResource("10_warrior"), ExtResource("10_warrior")])
+repeat = 2
+
+[sub_resource type="Resource" id="act_2_g4"]
+script = ExtResource("3_group")
+enemies = Array[ExtResource("4_enemy_def")]([ExtResource("10_warrior")])
+repeat = 6
+
+[sub_resource type="Resource" id="act_2_g5"]
+script = ExtResource("3_group")
+enemies = Array[ExtResource("4_enemy_def")]([ExtResource("11_tank"), ExtResource("11_tank")])
+repeat = 1
+pause_before = 6.0
+
+[sub_resource type="Resource" id="act_2_g6"]
+script = ExtResource("3_group")
+enemies = Array[ExtResource("4_enemy_def")]([ExtResource("10_warrior"), ExtResource("10_warrior")])
+repeat = 6
+
+[sub_resource type="Resource" id="act_2_g7"]
+script = ExtResource("3_group")
+enemies = Array[ExtResource("4_enemy_def")]([ExtResource("11_tank"), ExtResource("10_warrior"), ExtResource("10_warrior")])
+repeat = 4
+
+[sub_resource type="Resource" id="act_2_g8"]
+script = ExtResource("3_group")
+enemies = Array[ExtResource("4_enemy_def")]([ExtResource("11_tank"), ExtResource("11_tank"), ExtResource("10_warrior"), ExtResource("10_warrior")])
+repeat = 2
+pause_before = 6.0
+
+[sub_resource type="Resource" id="act_2"]
+script = ExtResource("2_act")
+sequence = Array[ExtResource("3_group")]([SubResource("act_2_g1"), SubResource("act_2_g2"), SubResource("act_2_g3"), SubResource("act_2_g4"), SubResource("act_2_g5"), SubResource("act_2_g6"), SubResource("act_2_g7"), SubResource("act_2_g8")])
+spawn_interval = Vector2(5, 8)
+start_delay = 5.0
+
+[sub_resource type="Resource" id="penalty_1"]
+script = ExtResource("7_penalty")
+ban_cards = Array[StringName]([&"card_time_stop"])
+enemy_stat_mult = 1.0
+
+[sub_resource type="Resource" id="penalty_next"]
+script = ExtResource("7_penalty")
+ban_cards = Array[StringName]([])
+enemy_stat_mult = 1.15
+
+[resource]
+script = ExtResource("1_level")
+id = &"level_01"
+display_name = "Уровень 1. Обучение"
+description = "Обучающий уровень. Два акта по 4–5 минут. Состав актов временный."
+lanes = 5
+acts = Array[ExtResource("2_act")]([SubResource("act_1"), SubResource("act_2")])
+available_dolls = Array[ExtResource("5_doll_def")]([ExtResource("21_broken"), ExtResource("20_magican")])
+start_deck = Array[ExtResource("6_card_def")]([ExtResource("30_time_stop"), ExtResource("30_time_stop"), ExtResource("31_whirlwind"), ExtResource("31_whirlwind"), ExtResource("32_orbital"), ExtResource("32_orbital"), ExtResource("33_heal"), ExtResource("33_heal"), ExtResource("34_shield"), ExtResource("34_shield"), ExtResource("35_wind"), ExtResource("35_wind"), ExtResource("36_rage"), ExtResource("36_rage")])
+start_parts = 60
+parts_base_rate = 0.12
+parts_time_mult = 1.003
+doll_refund_ratio = 0.5
+start_mana = 20
+mana_cap = 60
+mana_per_weight = 2.0
+breach_penalties = Array[ExtResource("7_penalty")]([SubResource("penalty_1"), SubResource("penalty_next")])
+hand_size = 10

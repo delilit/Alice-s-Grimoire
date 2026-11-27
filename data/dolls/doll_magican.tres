@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="DollDef" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://data/defs/doll_def.gd" id="1_def"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/doll_magican.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"doll_magican"
+display_name = "Кукла-маг"
+description = "Стреляет магическим снарядом вдоль всего лайна."
+cost = 20
+max_hp = 50.0
+lane_speed = 0.6
+attack_kind = 1
+damage = 10.0
+attack_interval = 2.0
+attack_range = 0
+texture = ExtResource("2_tex")

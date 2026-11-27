@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://units/enemies/enemy.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://units/components/health.gd" id="2_health"]
+[ext_resource type="Script" path="res://units/components/attacker.gd" id="3_attacker"]
+[ext_resource type="Script" path="res://units/components/hp_bar.gd" id="4_bar"]
+
+[node name="Enemy" type="Node2D"]
+script = ExtResource("1_enemy")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+offset = Vector2(0, -21)
+flip_h = true
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2_health")
+
+[node name="Attacker" type="Node" parent="."]
+script = ExtResource("3_attacker")
+
+[node name="HpBar" type="Node2D" parent="."]
+position = Vector2(0, -46)
+script = ExtResource("4_bar")

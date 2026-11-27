@@ -1,0 +1,182 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://battle/battle.gd" id="1_battle"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/background.png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/forest_strip.png" id="3_forest"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/table.png" id="4_table"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/panel_dolls.png" id="5_panel"]
+[ext_resource type="Script" path="res://battle/board/board.gd" id="6_board"]
+[ext_resource type="Script" path="res://battle/economy/parts.gd" id="7_parts"]
+[ext_resource type="Script" path="res://battle/battle_input.gd" id="8_input"]
+[ext_resource type="Script" path="res://ui/hud/doll_panel.gd" id="9_panel"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/panel_resource_slot.png" id="10_slot"]
+[ext_resource type="Script" path="res://battle/debug_tools.gd" id="11_debug"]
+[ext_resource type="PackedScene" path="res://ui/menus/pause_menu.tscn" id="12_pause"]
+[ext_resource type="Script" path="res://battle/director/director.gd" id="13_director"]
+[ext_resource type="Script" path="res://battle/economy/mana.gd" id="14_mana"]
+[ext_resource type="Script" path="res://battle/deck/deck.gd" id="15_deck"]
+[ext_resource type="Script" path="res://ui/hand/hand_view.gd" id="16_hand"]
+[ext_resource type="Script" path="res://battle/barrier/barrier.gd" id="17_barrier"]
+[ext_resource type="Script" path="res://battle/surroundings.gd" id="18_surroundings"]
+
+[node name="Battle" type="Node2D"]
+script = ExtResource("1_battle")
+
+[node name="Surroundings" type="Node2D" parent="."]
+script = ExtResource("18_surroundings")
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("2_bg")
+centered = false
+
+[node name="ForestStrip" type="Sprite2D" parent="."]
+position = Vector2(40, 0)
+texture = ExtResource("3_forest")
+centered = false
+
+[node name="Board" type="Node2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(48, 52)
+script = ExtResource("6_board")
+
+[node name="Units" type="Node2D" parent="Board"]
+unique_name_in_owner = true
+y_sort_enabled = true
+
+[node name="Table" type="Sprite2D" parent="."]
+position = Vector2(0, 203)
+texture = ExtResource("4_table")
+centered = false
+
+[node name="Systems" type="Node" parent="."]
+
+[node name="Parts" type="Node" parent="Systems"]
+unique_name_in_owner = true
+script = ExtResource("7_parts")
+
+[node name="Mana" type="Node" parent="Systems"]
+unique_name_in_owner = true
+script = ExtResource("14_mana")
+
+[node name="Director" type="Node" parent="Systems"]
+unique_name_in_owner = true
+script = ExtResource("13_director")
+
+[node name="Deck" type="Node" parent="Systems"]
+unique_name_in_owner = true
+script = ExtResource("15_deck")
+
+[node name="Barrier" type="Node" parent="Systems"]
+unique_name_in_owner = true
+script = ExtResource("17_barrier")
+
+[node name="BattleInput" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("8_input")
+
+[node name="DebugTools" type="Node" parent="."]
+script = ExtResource("11_debug")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="CompactBar" type="NinePatchRect" parent="HUD"]
+visible = false
+offset_right = 480.0
+offset_bottom = 30.0
+mouse_filter = 2
+texture = ExtResource("3_forest")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="DollPanelBg" type="TextureRect" parent="HUD"]
+offset_left = 140.0
+offset_top = 11.0
+offset_right = 340.0
+offset_bottom = 41.0
+mouse_filter = 2
+texture = ExtResource("5_panel")
+
+[node name="DollPanel" type="HBoxContainer" parent="HUD"]
+unique_name_in_owner = true
+offset_left = 143.0
+offset_top = 14.0
+offset_right = 337.0
+offset_bottom = 38.0
+theme_override_constants/separation = 3
+script = ExtResource("9_panel")
+
+[node name="PartsSlot" type="TextureRect" parent="HUD"]
+offset_left = 48.0
+offset_top = 15.0
+offset_right = 92.0
+offset_bottom = 37.0
+mouse_filter = 2
+texture = ExtResource("10_slot")
+
+[node name="PartsLabel" type="Label" parent="HUD"]
+unique_name_in_owner = true
+offset_left = 44.0
+offset_top = 37.0
+offset_right = 124.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 9
+text = "Детали: 0"
+
+[node name="ManaLabel" type="Label" parent="HUD"]
+unique_name_in_owner = true
+offset_left = 44.0
+offset_top = 1.0
+offset_right = 124.0
+offset_bottom = 14.0
+theme_override_font_sizes/font_size = 9
+text = "Мана: 0/0"
+
+[node name="StartActButton" type="Button" parent="HUD"]
+unique_name_in_owner = true
+offset_left = 352.0
+offset_top = 14.0
+offset_right = 436.0
+offset_bottom = 36.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 9
+text = "Начать акт"
+
+[node name="ActLabel" type="Label" parent="HUD"]
+unique_name_in_owner = true
+offset_left = 344.0
+offset_top = 37.0
+offset_right = 476.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 8
+text = "Акт 1/1"
+horizontal_alignment = 1
+
+[node name="HandView" type="Control" parent="HUD"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = 8.0
+offset_top = 203.0
+offset_right = 404.0
+offset_bottom = 270.0
+script = ExtResource("16_hand")
+
+[node name="MessageLabel" type="Label" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+offset_left = 48.0
+offset_top = 60.0
+offset_right = 432.0
+offset_bottom = 80.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.6, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.02, 0.02, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 9
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="PauseMenu" parent="." instance=ExtResource("12_pause")]
+unique_name_in_owner = true

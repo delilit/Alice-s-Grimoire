@@ -1,0 +1,26 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://units/dolls/doll.gd" id="1_doll"]
+[ext_resource type="Script" path="res://units/components/lane_mover.gd" id="2_mover"]
+[ext_resource type="Script" path="res://units/components/health.gd" id="3_health"]
+[ext_resource type="Script" path="res://units/components/attacker.gd" id="4_attacker"]
+[ext_resource type="Script" path="res://units/components/hp_bar.gd" id="5_bar"]
+
+[node name="Doll" type="Node2D"]
+script = ExtResource("1_doll")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+offset = Vector2(0, -21)
+
+[node name="LaneMover" type="Node" parent="."]
+script = ExtResource("2_mover")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("3_health")
+
+[node name="Attacker" type="Node" parent="."]
+script = ExtResource("4_attacker")
+
+[node name="HpBar" type="Node2D" parent="."]
+position = Vector2(0, -46)
+script = ExtResource("5_bar")
